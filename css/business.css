@@ -78,6 +78,30 @@
   color: #ffd60a;
 }
 
+.business-intro-cta {
+  background: var(--yellow);
+  border-radius: 6px;
+  color: #051531;
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 24px;
+  max-width: 100%;
+  padding: 12px 20px;
+  text-decoration: none;
+}
+
+.business-intro-cta:hover {
+  background: #051531;
+  color: #fff;
+}
+
+.business-intro-cta:focus-visible {
+  outline: 2px solid #18408c;
+  outline-offset: 3px;
+}
+
 .business-breadcrumbs {
   align-items: center;
   color: #777983;
@@ -112,7 +136,7 @@
 .business-card-grid {
   display: grid;
   gap: 21px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0 auto;
   max-width: 1328px;
 }

@@ -234,6 +234,7 @@ function isRoutableLink(link) {
     'residential-solar-with-storage',
     'continued-energy-solutions',
     'advanced-electronics-manufacturing',
+    'energy-storage',
     'partner-with-us',
     'contact-us',
     'manufacturing-infrastructure',

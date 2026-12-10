@@ -1,3 +1,5 @@
+import { showSolarResearch } from './research-settings.js';
+
 const BASE_URL = import.meta.env.BASE_URL || './';
 const assetPath = (path) => `${BASE_URL}${path}`;
 const pagePath = (path = '') => `${BASE_URL}${path.replace(/^([^?#]+)/, (route) => `${route.replace(/\.html$|\/$/, '')}/`)}`;
@@ -30,6 +32,7 @@ const headerMarkup = `
         <button type="button" data-desktop-trigger="research" data-nav-href="${pagePath('research-development/?tab=tubular#focus-areas')}" aria-expanded="false">Research &amp; Development<img src="${assetPath('images/nav-chevron.svg')}" alt="" class="nav-chevron" /></button>
         <button type="button" data-desktop-trigger="manufacturing" aria-expanded="false">Manufacturing Infrastructure<img src="${assetPath('images/nav-chevron.svg')}" alt="" class="nav-chevron" /></button>
         <button type="button" data-desktop-trigger="businesses" aria-expanded="false">Our Businesses<img src="${assetPath('images/nav-chevron.svg')}" alt="" class="nav-chevron" /></button>
+        <button type="button" data-desktop-trigger="product-segments" aria-expanded="false">Product Segments<img src="${assetPath('images/nav-chevron.svg')}" alt="" class="nav-chevron" /></button>
         <button type="button" data-desktop-trigger="brands" aria-expanded="false">Our Brands<img src="${assetPath('images/nav-chevron.svg')}" alt="" class="nav-chevron" /></button>
         <button type="button" data-desktop-trigger="resources" aria-expanded="false">Resources<img src="${assetPath('images/nav-chevron.svg')}" alt="" class="nav-chevron" /></button>
         <a href="${pagePath('life-at-eastman')}">Life@Eastman</a>
@@ -66,7 +69,7 @@ const headerMarkup = `
         <a href="${pagePath('research-development/?tab=tubular#focus-areas')}">Conventional Tubular Batteries</a>
         <a href="${pagePath('research-development/?tab=power#focus-areas')}">Power Electronics</a>
         <a href="${pagePath('research-development/?tab=lithium#focus-areas')}">Lithium-ion Batteries</a>
-        <a href="${pagePath('research-development/?tab=solar#focus-areas')}">Solar Panels</a>
+        ${showSolarResearch ? `<a href="${pagePath('research-development/?tab=solar#focus-areas')}">Solar Panels</a>` : ''}
       </section>
       <section class="mega-panel mega-panel--card" data-desktop-panel="manufacturing" aria-label="Manufacturing Infrastructure submenu">
         <!-- <h2>Manufacturing &amp; Infrastructure</h2> -->
@@ -79,11 +82,13 @@ const headerMarkup = `
       <section class="mega-panel mega-panel--card" data-desktop-panel="businesses" aria-label="Our Businesses submenu">
         <!-- <h2>Our Businesses</h2> -->
           <a href="${pagePath('our-businesses')}">Overview</a>
+        <a href="${pagePath('our-businesses/residential-solar-with-storage')}">Residential Solar with Storage</a>
         <a href="${pagePath('our-businesses/last-mile-e-mobility-solutions')}">Last Mile E-Mobility Solutions</a>
-        <a href="${pagePath('our-businesses/residential-solar-with-storage')}">Residential Solar With Storage</a>
         <a href="${pagePath('our-businesses/continued-energy-solutions')}">Continued Energy Solutions</a>
-        <a href="${pagePath('our-businesses/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
-        <a href="${pagePath('our-businesses/international-business')}">International Business</a>
+      </section>
+      <section class="mega-panel mega-panel--card" data-desktop-panel="product-segments" aria-label="Product Segments submenu">
+        <a href="${pagePath('product-segments/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
+        <a href="${pagePath('product-segments/energy-storage')}">Energy Storage</a>
       </section>
       <section class="mega-panel mega-panel--card" data-desktop-panel="brands" aria-label="Our Brands submenu">
         <a href="${pagePath()}">Eastman</a>
@@ -132,7 +137,7 @@ const headerMarkup = `
           <a href="${pagePath('research-development/?tab=tubular#focus-areas')}">Conventional Tubular Batteries</a>
           <a href="${pagePath('research-development/?tab=power#focus-areas')}">Power Electronics</a>
           <a href="${pagePath('research-development/?tab=lithium#focus-areas')}">Lithium-Ion Batteries</a>
-          <a href="${pagePath('research-development/?tab=solar#focus-areas')}">Solar Panels</a>
+          ${showSolarResearch ? `<a href="${pagePath('research-development/?tab=solar#focus-areas')}">Solar Panels</a>` : ''}
         </div>
       </div>
       <div class="mobile-nav-item">
@@ -149,11 +154,16 @@ const headerMarkup = `
         <button type="button" class="mobile-nav-trigger" aria-expanded="false">Our Businesses<img src="${assetPath('images/nav-chevron.svg')}" alt="" /></button>
         <div class="mobile-submenu">
           <a href="${pagePath('our-businesses')}">Overview</a>
+          <a href="${pagePath('our-businesses/residential-solar-with-storage')}">Residential Solar with Storage</a>
           <a href="${pagePath('our-businesses/last-mile-e-mobility-solutions')}">Last Mile E-Mobility Solutions</a>
-          <a href="${pagePath('our-businesses/residential-solar-with-storage')}">Solar Solutions</a>
           <a href="${pagePath('our-businesses/continued-energy-solutions')}">Continued Energy Solutions</a>
-          <a href="${pagePath('our-businesses/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
-          <a href="${pagePath('our-businesses/international-business')}">International Business</a>
+        </div>
+      </div>
+      <div class="mobile-nav-item">
+        <button type="button" class="mobile-nav-trigger" aria-expanded="false">Product Segments<img src="${assetPath('images/nav-chevron.svg')}" alt="" /></button>
+        <div class="mobile-submenu">
+          <a href="${pagePath('product-segments/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
+          <a href="${pagePath('product-segments/energy-storage')}">Energy Storage</a>
         </div>
       </div>
       <div class="mobile-nav-item">
@@ -218,7 +228,7 @@ const footerMarkup = `
           <a href="${pagePath('research-development/?tab=tubular#focus-areas')}">Conventional Tubular Batteries</a>
           <a href="${pagePath('research-development/?tab=power#focus-areas')}">Power Electronics</a>
           <a href="${pagePath('research-development/?tab=lithium#focus-areas')}">Lithium-ion Batteries</a>
-          <a href="${pagePath('research-development/?tab=solar#focus-areas')}">Solar Panels</a>
+          ${showSolarResearch ? `<a href="${pagePath('research-development/?tab=solar#focus-areas')}">Solar Panels</a>` : ''}
         </section>
         <section class="footer-group">
           <h3>Manufacturing Infrastructure</h3>
@@ -233,10 +243,16 @@ const footerMarkup = `
         <section class="footer-group">
           <h3>Our Businesses</h3>
           <a href="${pagePath('our-businesses')}">Overview</a>
-          <a href="${pagePath('our-businesses/last-mile-e-mobility-solutions')}">Last Mile E-Mobility Solutions</a>
           <a href="${pagePath('our-businesses/residential-solar-with-storage')}">Residential Solar with Storage</a>
+          <a href="${pagePath('our-businesses/last-mile-e-mobility-solutions')}">Last Mile E-Mobility Solutions</a>
           <a href="${pagePath('our-businesses/continued-energy-solutions')}">Continued Energy Solutions</a>
-          <a href="${pagePath('our-businesses/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
+        </section>
+        <section class="footer-group">
+          <h3>Product Segments</h3>
+          <a href="${pagePath('product-segments/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
+          <a href="${pagePath('product-segments/energy-storage')}">Energy Storage</a>
+        </section>
+        <section class="footer-group">
           <a href="${pagePath('our-businesses/international-business')}">International Business</a>
         </section>
         <section class="footer-group">
@@ -258,6 +274,7 @@ const footerMarkup = `
           <h3>Contact Us</h3>
           <h4>INDIA - Corporate</h4>
           <p class="contact-row"><img src="${assetPath('images/footer-location.svg')}" alt="" />4th Floor, Quattro Tower A, Plot No. 249-E, Udyog Vihar Phase IV, Industrial Complex Dundahera, Gurgaon - 122016, Haryana, India</p>
+          <p class="contact-row"><img src="${assetPath('images/footer-cin.svg')}" alt="" />CIN: U51505DL2000PLC256047</p>
           <a class="contact-row" href="tel:+911244682650"><img src="${assetPath('images/footer-phone.svg')}" alt="" />(0124) 4682650</a>
           <a class="contact-row" href="mailto:corporate@eaplworld.com"><img src="${assetPath('images/footer-email.svg')}" alt="" />corporate@eaplworld.com</a>
         </section>

@@ -1,5 +1,7 @@
+import { showSolarResearch } from './research-settings.js';
+
 const requestedPageKey = new URLSearchParams(window.location.search).get('tab');
-const pageKey = requestedPageKey || document.querySelector('[data-research-page]')?.dataset.researchPage || 'tubular';
+const defaultPageKey = document.querySelector('[data-research-page]')?.dataset.researchPage;
 const researchImages = {
   breadcrumb: new URL('../images/breadcrumb_arrow.svg', import.meta.url).href,
   consumerApplication: new URL('../images/rnd_svg_icn1.svg', import.meta.url).href,
@@ -62,8 +64,12 @@ const streamLinks = [
   ['power', 'Power Electronics', '/research-development/?tab=power#focus-areas'],
   ['tubular', 'Conventional Tubular Batteries', '/research-development/?tab=tubular#focus-areas'],
   ['solar', 'Solar Panels', '/research-development/?tab=solar#focus-areas'],
-];
+].filter(([key]) => key !== 'solar' || showSolarResearch);
 
+const activeStream = [requestedPageKey, defaultPageKey, 'tubular']
+  .map(pageKey => streamLinks.find(([key]) => key === pageKey))
+  .find(Boolean);
+const [pageKey, pageLabel] = activeStream;
 const data = streams[pageKey];
 const main = document.querySelector('[data-research-main]');
 
@@ -75,7 +81,7 @@ if (main && data) {
     <nav class="research-breadcrumbs" aria-label="Breadcrumb">
       <a href="/research-development/">Research &amp; Development</a>
       <img src="${researchImages.breadcrumb}" alt="" />
-      <span>${streamLinks.find(([key]) => key === pageKey)[1]}</span>
+      <span>${pageLabel}</span>
     </nav>
     <section class="research-intro">
       <div class="research-intro__top">
@@ -101,7 +107,7 @@ if (main && data) {
     </section>
     <section class="research-streams" id="focus-areas">
       <p class="research-streams__eyebrow">Our Focus Areas</p>
-      <h2 class="research-streams__title">Four R&amp;D <span>Product Streams</span></h2>
+      <h2 class="research-streams__title">${showSolarResearch ? 'Four' : 'Three'} R&amp;D <span>Product Streams</span></h2>
       <nav class="research-tabs" aria-label="R&D product streams">
         ${streamLinks.map(([key, label, href]) => `<a class="research-tab${key === pageKey ? ' is-active' : ''}" href="${href}"${key === pageKey ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
       </nav>
