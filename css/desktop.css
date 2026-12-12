@@ -96,9 +96,9 @@
   }
 
   .desktop-nav {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
-    gap: 12px;
+    gap: 11px;
     justify-content: flex-end;
     letter-spacing: 0;
     line-height: 1.5;
@@ -109,9 +109,9 @@
   }
 
   .site-header.is-scrolled .desktop-nav {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
-    gap: 12px;
+    gap: 11px;
     line-height: 1.5;
   }
 
@@ -254,13 +254,13 @@
     }
 
     .desktop-nav {
-      font-size: 12px;
-      gap: 8px;
+      font-size: 11px;
+      gap: 7px;
     }
 
     .site-header.is-scrolled .desktop-nav {
-      font-size: 12px;
-      gap: 8px;
+      font-size: 11px;
+      gap: 7px;
     }
 
     .nav-chevron {
@@ -292,13 +292,13 @@
     }
 
     .desktop-nav {
-      font-size: 10px;
-      gap: 4px;
+      font-size: 9px;
+      gap: 3px;
     }
 
     .site-header.is-scrolled .desktop-nav {
-      font-size: 10px;
-      gap: 4px;
+      font-size: 9px;
+      gap: 3px;
     }
 
     .nav-chevron {
