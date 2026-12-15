@@ -563,7 +563,7 @@ p {
 }
 
 .hero-bg {
-  background: url("/images/header-bg.webp") center / cover;
+  background: url("/images/header_bg2.webp") center / cover;
   inset: 0;
   position: absolute;
 }

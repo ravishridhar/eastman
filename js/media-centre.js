@@ -93,13 +93,40 @@ export function setupMediaCentre() {
   const tabs = [...root.querySelectorAll('[data-media-tab]')];
   const panels = [...root.querySelectorAll('[data-media-panel]')];
   const pageSize = 12;
+  const removedPressReleaseDates = new Set([
+    '11 Mar 2026',
+    '08 Dec 2025',
+    '08 Oct 2025',
+    '18 Sep 2025',
+    '03 Sep 2025',
+    '25 Jul 2025',
+    '14 Jul 2025',
+    '10 May 2025',
+    '10 Apr 2025',
+    '05 Dec 2024',
+  ]);
+  const removedNewsItems = new Set([
+    'Saur Energy|July 28, 2025',
+    'Energy Economic Times|April 15, 2025',
+    'Linkedin Post|April 15, 2025',
+    'Dubai Newsweek|April 13, 2025',
+    'Energy Economic Times|April 11, 2025',
+    'Khaleej Times|April 11, 2025',
+    'Energetica India|December 31, 2024',
+    'Dainik Jagran|December 28, 2024',
+    'Ev Mechanica|December 06, 2024',
+  ]);
   root.querySelector('[role="tablist"]').hidden = false;
   root.querySelector('.media-library')?.classList.add('media-library--compact');
 
   panels.forEach((panel) => {
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', `${panel.id}-tab`);
-    const cards = [...panel.querySelectorAll('[data-media-card]')];
+    const cards = [...panel.querySelectorAll('[data-media-card]')]
+      .filter((card) => panel.dataset.mediaPanel !== 'press-releases'
+        || !removedPressReleaseDates.has(card.dataset.date))
+      .filter((card) => panel.dataset.mediaPanel !== 'news'
+        || !removedNewsItems.has(`${card.dataset.publisher}|${card.dataset.date}`));
     const publisher = panel.querySelector('[data-media-publisher]');
     const period = panel.querySelector('[data-media-period]');
     const more = panel.querySelector('[data-media-more]');

@@ -85,6 +85,7 @@ const headerMarkup = `
         <a href="${pagePath('our-businesses/residential-solar-with-storage')}">Residential Solar with Storage</a>
         <a href="${pagePath('our-businesses/last-mile-e-mobility-solutions')}">Last Mile E-Mobility Solutions</a>
         <a href="${pagePath('our-businesses/continued-energy-solutions')}">Continued Energy Solutions</a>
+        <a href="${pagePath('our-businesses/international-business')}">International Business</a>
       </section>
       <section class="mega-panel mega-panel--card" data-desktop-panel="product-segments" aria-label="Product Segments submenu">
         <a href="${pagePath('product-segments/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
@@ -157,6 +158,7 @@ const headerMarkup = `
           <a href="${pagePath('our-businesses/residential-solar-with-storage')}">Residential Solar with Storage</a>
           <a href="${pagePath('our-businesses/last-mile-e-mobility-solutions')}">Last Mile E-Mobility Solutions</a>
           <a href="${pagePath('our-businesses/continued-energy-solutions')}">Continued Energy Solutions</a>
+          <a href="${pagePath('our-businesses/international-business')}">International Business</a>
         </div>
       </div>
       <div class="mobile-nav-item">
