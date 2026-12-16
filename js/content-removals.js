@@ -39,6 +39,7 @@ new MutationObserver(() => {
 const resourceCard = ({ title, href, image, meta, publisher }) => {
   const card = document.createElement('a');
   card.className = 'resources-news-card';
+  card.dataset.resourceFallback = 'true';
   card.href = href;
   card.target = '_blank';
   card.rel = 'noopener noreferrer';
@@ -48,6 +49,9 @@ const resourceCard = ({ title, href, image, meta, publisher }) => {
 
 const resourceGrids = document.querySelectorAll('.resources-news-grid');
 if (resourceGrids.length >= 2) {
+  resourceGrids.forEach((grid) => {
+    grid.querySelectorAll('[data-resource-fallback]').forEach((card) => card.remove());
+  });
   resourceGrids[0].append(resourceCard({
     title: 'Eastman Auto and Power Limited Showcases Advanced Solar Innovations at RE-NXT 2025, Vijayawada',
     href: '/documents/media/Eastman%20Auto%20and%20Power%20Ltd.%20Showcases%20Advanced%20Solar%20Innovations%20at%20RE-NXT%202025%2C%20Vijayawada.pdf',
