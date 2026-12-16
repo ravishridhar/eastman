@@ -10,7 +10,7 @@
     "build:plesk": "VITE_BASE_PATH=/ SITE_URL=https://eaplworld.com vite build",
     "optimize:images": "node scripts/optimize-images.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist -f"
   },
   "keywords": [],
   "author": "",
