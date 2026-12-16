@@ -89,7 +89,6 @@ const headerMarkup = `
       </section>
       <section class="mega-panel mega-panel--card" data-desktop-panel="product-segments" aria-label="Product Segments submenu">
         <a href="${pagePath('product-segments/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
-        <a href="${pagePath('product-segments/energy-storage')}">Energy Storage</a>
       </section>
       <section class="mega-panel mega-panel--card" data-desktop-panel="brands" aria-label="Our Brands submenu">
         <a href="${pagePath()}">Eastman</a>
@@ -165,7 +164,6 @@ const headerMarkup = `
         <button type="button" class="mobile-nav-trigger" aria-expanded="false">Product Segments<img src="${assetPath('images/nav-chevron.svg')}" alt="" /></button>
         <div class="mobile-submenu">
           <a href="${pagePath('product-segments/advanced-electronics-manufacturing')}">Advanced Electronics Manufacturing</a>
-          <a href="${pagePath('product-segments/energy-storage')}">Energy Storage</a>
         </div>
       </div>
       <div class="mobile-nav-item">
