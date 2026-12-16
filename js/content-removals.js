@@ -58,11 +58,27 @@ if (resourceGrids.length >= 2) {
     image: '/images/media-news/live/20a44698518826.jpg',
     meta: '27 Dec 2025'
   }));
-  resourceGrids[1].append(resourceCard({
-    title: 'Eastman Showcases Comprehensive Solar Solutions at RenewX Chennai',
-    href: 'https://energetica-india.net/news/eastman-showcases-comprehensive-solar-solutions-at-renewx-chennai',
-    image: '/images/media-news/live/5caba1be4344e1.jpg',
-    publisher: 'Energetica India',
-    meta: 'April 24, 2025'
-  }));
+  resourceGrids[1].replaceChildren(
+    resourceCard({
+      title: 'Eastman Auto & Power Wins Best Inverter Brand Award at MAHA Expo 2026',
+      href: 'https://www.energetica-india.net/news/eastman-auto--power-wins-best-inverter-brand-award-at-maha-expo-2026',
+      image: '/images/media-news/live/maha-expo-2026.jpg',
+      publisher: 'Energetica India',
+      meta: '08 Dec 2026'
+    }),
+    resourceCard({
+      title: 'Eastman Wins Best Inverter Brand Award, Putting Its Solar Inverter Range in the Spotlight',
+      href: 'https://solarquarter.com/2026/12/10/eastman-wins-best-inverter-brand-award-putting-its-solar-inverter-range-in-the-spotlight/',
+      image: '/images/media-news/live/maha-expo-2026.jpg',
+      publisher: 'SolarQuarter',
+      meta: '10 Dec 2026'
+    }),
+    resourceCard({
+      title: 'Eastman Auto & Power Wins Best Inverter Brand Award',
+      href: 'https://www.manufacturingtodayindia.com/eastman-auto-power-wins',
+      image: '/images/media-news/live/maha-expo-2026.jpg',
+      publisher: 'Manufacturing Today India',
+      meta: '10 Dec 2026'
+    }),
+  );
 }
