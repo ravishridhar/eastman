@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist 2/
 dist.zip
+eapl-live-website-*.zip
 .DS_Store
 .vscode/
 current-*.png
