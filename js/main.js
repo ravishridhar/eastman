@@ -215,6 +215,7 @@ function setupAnchorScroll() {
 
 function isRoutableLink(link) {
   if (!(link instanceof HTMLAnchorElement)) return false;
+  if (link.pathname.toLowerCase().endsWith('.pdf')) return false;
   if (link.target || link.hasAttribute('download')) return false;
   if (!link.href || link.protocol !== window.location.protocol || link.origin !== window.location.origin) return false;
   if (link.pathname === window.location.pathname && link.hash) return false;

@@ -1,7 +1,7 @@
 const { defineConfig } = require('vite');
 const tailwindcss = require('@tailwindcss/vite').default;
 const { resolve } = require('path');
-const { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } = require('fs');
+const { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } = require('fs');
 const blogArticles = require('./data/blog-articles.json');
 const auditRedirects = require('./data/audit-redirects.json');
 
@@ -254,6 +254,7 @@ function prefixRootUrls(directory, basePath = deployBasePath) {
 }
 
 function cleanUrlPages(basePath) {
+  const configRoot = __dirname;
   let resolvedBasePath = basePath;
   let outputDirectory;
 
@@ -289,11 +290,33 @@ function cleanUrlPages(basePath) {
     },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
+        const pathname = decodeURIComponent((request.url || '').split('?')[0]);
+        if (pathname.startsWith('/documents/') && pathname.toLowerCase().endsWith('.pdf')) {
+          const file = resolve(configRoot, 'public', pathname.slice(1));
+          if (existsSync(file)) {
+            response.statusCode = 200;
+            response.setHeader('Content-Type', 'application/pdf');
+            response.setHeader('Content-Disposition', 'inline');
+            createReadStream(file).pipe(response);
+            return;
+          }
+        }
         if (!routeRequest(request, response)) next();
       });
     },
     configurePreviewServer(server) {
       server.middlewares.use((request, response, next) => {
+        const pathname = decodeURIComponent((request.url || '').split('?')[0]);
+        if (pathname.startsWith('/documents/') && pathname.toLowerCase().endsWith('.pdf')) {
+          const file = resolve(configRoot, 'public', pathname.slice(1));
+          if (existsSync(file)) {
+            response.statusCode = 200;
+            response.setHeader('Content-Type', 'application/pdf');
+            response.setHeader('Content-Disposition', 'inline');
+            createReadStream(file).pipe(response);
+            return;
+          }
+        }
         if (!routeRequest(request, response)) next();
       });
     },

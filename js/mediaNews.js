@@ -1,1 +1,1 @@
-import './main.js';
+import './main.js?v=removals-7';

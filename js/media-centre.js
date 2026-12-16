@@ -85,6 +85,10 @@ function setupLatestNewsSlider(root) {
   resize();
 }
 
+import { removedResourceTitles } from './content-removals.js?v=removals-7';
+
+const normalizeMediaTitle = (value = '') => value.replace(/\s+/g, ' ').trim();
+
 export function setupMediaCentre() {
   const root = document.querySelector('[data-media-centre]');
   if (!root || root.dataset.ready) return;
@@ -122,7 +126,11 @@ export function setupMediaCentre() {
   panels.forEach((panel) => {
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', `${panel.id}-tab`);
-    const cards = [...panel.querySelectorAll('[data-media-card]')]
+    const allCards = [...panel.querySelectorAll('[data-media-card]')];
+    const cards = allCards
+      .filter((card) => !removedResourceTitles.some((title) => normalizeMediaTitle(title) === normalizeMediaTitle(
+        card.querySelector('h3, .press-title-link')?.textContent
+      )))
       .filter((card) => panel.dataset.mediaPanel !== 'press-releases'
         || !removedPressReleaseDates.has(card.dataset.date))
       .filter((card) => panel.dataset.mediaPanel !== 'news'
@@ -146,11 +154,12 @@ export function setupMediaCentre() {
         return matchesPublisher && (!days || (!Number.isNaN(date.getTime()) && date >= cutoff));
       });
       const visible = new Set(matching.slice(0, limit));
-      cards.forEach((card) => { card.hidden = !visible.has(card); });
+      allCards.forEach((card) => { card.hidden = !visible.has(card); });
       more.hidden = limit >= matching.length;
       status.hidden = false;
+      const visibleCount = panel.querySelectorAll('[data-media-card]:not([hidden])').length;
       status.textContent = matching.length
-        ? `Showing ${Math.min(limit, matching.length)} of ${matching.length}`
+        ? `Showing ${visibleCount} of ${matching.length}`
         : 'No items match the selected filters.';
     }
 
